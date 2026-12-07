@@ -1,0 +1,108 @@
+{
+  "schema": "river-postmark-voyage/1",
+  "id": "shortline",
+  "name": "短线误过截邮",
+  "stage": 5,
+  "description": "短河汊的截邮潮比主路早半个潮次：即使顺流，常规船也可能误过截邮；换用快船是唯一按时交邮的做法。",
+  "world": { "width": 960, "height": 600 },
+  "voyage": {
+    "groundedSpeedBelow": 0.8,
+    "hoursPerTideUnit": 1,
+    "distanceScale": 100,
+    "tideWindow": { "ebb": { "start": 0, "end": 6 }, "flood": { "start": 6, "end": 12 } }
+  },
+  "currentProviders": [
+    {
+      "id": "tide-table",
+      "name": "潮候表直读",
+      "kind": "table",
+      "note": "按观测潮次与河汊编号直接查潮候表的实测流速。",
+      "byRoute": {
+        "r-main2": { "ebb": 2.0, "flood": -1.2 },
+        "r-spur": { "ebb": 1.4, "flood": -1.0 }
+      }
+    },
+    {
+      "id": "flow-derive",
+      "name": "水流推算",
+      "kind": "derived",
+      "note": "由基准流速按潮次/河汊折减系数推算：current = base × sign × factor，系数取两位小数后与潮候表实测一致。",
+      "ebbFactorByRoute": { "r-main2": 1.0, "r-spur": 0.7 },
+      "floodFactorByRoute": { "r-main2": 0.6, "r-spur": 0.5 },
+      "baseByRoute": { "r-main2": 2.0, "r-spur": 2.0 },
+      "signByRoute": {
+        "ebb": { "r-main2": 1, "r-spur": 1 },
+        "flood": { "r-main2": -1, "r-spur": -1 }
+      }
+    }
+  ],
+  "tideGates": [
+    { "id": "G-main2", "nodeId": "GM2", "name": "主路截邮闸", "deadlineEbb": 1.35, "deadlineFlood": null, "cutoffTide": "ebb" },
+    { "id": "G-spur", "nodeId": "GSP", "name": "短汊早截邮闸", "deadlineEbb": 0.55, "deadlineFlood": null, "cutoffTide": "ebb" }
+  ],
+  "nodes": [
+    { "id": "PM2", "x": 110, "y": 200, "label": "主路邮埠", "role": "post" },
+    { "id": "GM2", "x": 820, "y": 240, "label": "主路截邮闸", "role": "gate" },
+    { "id": "PSP", "x": 300, "y": 420, "label": "短汊邮埠", "role": "post" },
+    { "id": "GSP", "x": 560, "y": 470, "label": "短汊早截邮闸", "role": "gate" }
+  ],
+  "routes": [
+    {
+      "id": "r-main2",
+      "name": "主河邮路（顺流）",
+      "kind": "downstream",
+      "color": "#2563eb",
+      "nodeIds": ["PM2", "GM2"],
+      "points": [[110, 200], [340, 180], [580, 230], [820, 240]],
+      "tideBias": "ebb"
+    },
+    {
+      "id": "r-spur",
+      "name": "短汊支线（截邮最早）",
+      "kind": "shortline",
+      "color": "#0d9488",
+      "nodeIds": ["PSP", "GSP"],
+      "points": [[300, 420], [430, 452], [560, 470]],
+      "tideBias": "ebb"
+    }
+  ],
+  "boats": [
+    { "id": "B-fast-1", "name": "快船①", "class": "fast", "speed": 4.5, "draught": "浅吃水" },
+    { "id": "B-std-1", "name": "常规船①", "class": "standard", "speed": 3.0, "draught": "深吃水" },
+    { "id": "B-std-2", "name": "常规船②", "class": "standard", "speed": 2.8, "draught": "深吃水" }
+  ],
+  "bags": [
+    {
+      "id": "bag-main2",
+      "name": "主路顺流袋",
+      "routeId": "r-main2",
+      "fromNode": "PM2",
+      "toNode": "GM2",
+      "gateId": "G-main2",
+      "obsTime": "ebb",
+      "overnightAllowed": false,
+      "urgent": false
+    },
+    {
+      "id": "bag-spur",
+      "name": "短汊早班袋（截邮最紧）",
+      "routeId": "r-spur",
+      "fromNode": "PSP",
+      "toNode": "GSP",
+      "gateId": "G-spur",
+      "obsTime": "ebb",
+      "overnightAllowed": false,
+      "urgent": true
+    }
+  ],
+  "mapLabels": [
+    { "text": "河运邮戳的航程推演 · 短线误过截邮（可编辑副本）", "x": 70, "y": 60, "role": "title" }
+  ],
+  "scenarios": {
+    "shortCutoff": {
+      "tightBag": "bag-spur",
+      "standardMissesCutoff": true,
+      "fastMakesCutoff": true
+    }
+  }
+}

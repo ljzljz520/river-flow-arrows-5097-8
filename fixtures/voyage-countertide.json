@@ -1,0 +1,160 @@
+{
+  "schema": "river-postmark-voyage/1",
+  "id": "countertide",
+  "name": "邮线逆潮",
+  "stage": 4,
+  "description": "逆潮路收件截止潮更紧：快船救逆能赶上急件，却让不容过夜的顺流邮袋失约；浅沟航段在常规船下搁浅。",
+  "world": { "width": 1100, "height": 640 },
+  "voyage": {
+    "groundedSpeedBelow": 0.8,
+    "hoursPerTideUnit": 1,
+    "distanceScale": 100,
+    "tideWindow": { "ebb": { "start": 0, "end": 6 }, "flood": { "start": 6, "end": 12 } }
+  },
+  "currentProviders": [
+    {
+      "id": "tide-table",
+      "name": "潮候表直读",
+      "kind": "table",
+      "note": "按观测潮次与河汊编号直接查潮候表的实测流速。",
+      "byRoute": {
+        "r-east": { "ebb": 2.6, "flood": -1.4 },
+        "r-west": { "ebb": -1.8, "flood": 2.2 },
+        "r-north": { "ebb": -1.5, "flood": 2.0 },
+        "r-shoal": { "ebb": -2.3, "flood": 1.0 }
+      }
+    },
+    {
+      "id": "flow-derive",
+      "name": "水流推算",
+      "kind": "derived",
+      "note": "由基准流速按潮次/河汊折减系数推算：current = base × sign × factor；因子由实测流速反算，推算值与潮候表严格相等，两提供者可互换。",
+      "ebbFactorByRoute": { "r-east": 1.0, "r-west": 0.6923076923076923, "r-north": 0.5769230769230769, "r-shoal": 0.8846153846153846 },
+      "floodFactorByRoute": { "r-east": 0.5384615384615385, "r-west": 0.8461538461538461, "r-north": 0.7692307692307693, "r-shoal": 0.3846153846153846 },
+      "baseByRoute": { "r-east": 2.6, "r-west": 2.6, "r-north": 2.6, "r-shoal": 2.6 },
+      "signByRoute": {
+        "ebb": { "r-east": 1, "r-west": -1, "r-north": -1, "r-shoal": -1 },
+        "flood": { "r-east": -1, "r-west": 1, "r-north": 1, "r-shoal": 1 }
+      }
+    }
+  ],
+  "tideGates": [
+    { "id": "G-east", "nodeId": "GE", "name": "东汊截邮闸", "deadlineEbb": 1.7, "deadlineFlood": null, "cutoffTide": "ebb" },
+    { "id": "G-west", "nodeId": "GW", "name": "西汊截邮闸", "deadlineEbb": 4.2, "deadlineFlood": null, "cutoffTide": "ebb" },
+    { "id": "G-north", "nodeId": "GN", "name": "北汊截邮闸", "deadlineEbb": 3.4, "deadlineFlood": null, "cutoffTide": "ebb" },
+    { "id": "G-shoal", "nodeId": "GS", "name": "浅沟截邮闸", "deadlineEbb": 9.0, "deadlineFlood": null, "cutoffTide": "ebb" }
+  ],
+  "nodes": [
+    { "id": "PE", "x": 90, "y": 180, "label": "东汊邮埠", "role": "post" },
+    { "id": "GE", "x": 1040, "y": 150, "label": "东汊截邮闸", "role": "gate" },
+    { "id": "PW", "x": 150, "y": 430, "label": "西汊邮埠", "role": "post" },
+    { "id": "GW", "x": 690, "y": 470, "label": "西汊截邮闸", "role": "gate" },
+    { "id": "PN", "x": 240, "y": 300, "label": "北汊邮埠", "role": "post" },
+    { "id": "GN", "x": 720, "y": 300, "label": "北汊截邮闸", "role": "gate" },
+    { "id": "PS", "x": 200, "y": 560, "label": "浅沟邮埠", "role": "post" },
+    { "id": "GS", "x": 520, "y": 600, "label": "浅沟截邮闸", "role": "gate" }
+  ],
+  "routes": [
+    {
+      "id": "r-east",
+      "name": "东汊顺流邮路（不容过夜）",
+      "kind": "downstream",
+      "color": "#2563eb",
+      "nodeIds": ["PE", "GE"],
+      "points": [[90, 180], [300, 118], [520, 186], [760, 116], [1040, 150]],
+      "tideBias": "ebb"
+    },
+    {
+      "id": "r-west",
+      "name": "西汊逆潮急件路",
+      "kind": "countertide",
+      "color": "#7c3aed",
+      "nodeIds": ["PW", "GW"],
+      "points": [[150, 430], [330, 470], [520, 440], [690, 470]],
+      "tideBias": "flood"
+    },
+    {
+      "id": "r-north",
+      "name": "北汊逆潮支线（急件）",
+      "kind": "countertide",
+      "color": "#9333ea",
+      "nodeIds": ["PN", "GN"],
+      "points": [[240, 300], [420, 286], [580, 312], [720, 300]],
+      "tideBias": "flood"
+    },
+    {
+      "id": "r-shoal",
+      "name": "浅沟支汊（常规船搁浅）",
+      "kind": "shoal",
+      "color": "#b45309",
+      "nodeIds": ["PS", "GS"],
+      "points": [[200, 560], [330, 590], [520, 600]],
+      "tideBias": "flood"
+    }
+  ],
+  "boats": [
+    { "id": "B-fast-1", "name": "快船①", "class": "fast", "speed": 4.5, "draught": "浅吃水" },
+    { "id": "B-fast-2", "name": "快船②", "class": "fast", "speed": 4.2, "draught": "浅吃水" },
+    { "id": "B-std-0", "name": "常规船⓪（主力邮艇）", "class": "standard", "speed": 3.4, "draught": "深吃水" },
+    { "id": "B-std-1", "name": "常规船①", "class": "standard", "speed": 3.0, "draught": "深吃水" },
+    { "id": "B-std-2", "name": "常规船②", "class": "standard", "speed": 2.8, "draught": "深吃水" },
+    { "id": "B-std-3", "name": "常规船③", "class": "standard", "speed": 2.6, "draught": "深吃水" }
+  ],
+  "bags": [
+    {
+      "id": "bag-east",
+      "name": "东汊顺流袋（不过夜）",
+      "routeId": "r-east",
+      "fromNode": "PE",
+      "toNode": "GE",
+      "gateId": "G-east",
+      "obsTime": "ebb",
+      "overnightAllowed": false,
+      "urgent": false
+    },
+    {
+      "id": "bag-west-urgent",
+      "name": "西汊逆潮急件",
+      "routeId": "r-west",
+      "fromNode": "PW",
+      "toNode": "GW",
+      "gateId": "G-west",
+      "obsTime": "ebb",
+      "overnightAllowed": false,
+      "urgent": true
+    },
+    {
+      "id": "bag-north-urgent",
+      "name": "北汊逆潮急件",
+      "routeId": "r-north",
+      "fromNode": "PN",
+      "toNode": "GN",
+      "gateId": "G-north",
+      "obsTime": "ebb",
+      "overnightAllowed": false,
+      "urgent": true
+    },
+    {
+      "id": "bag-shoal",
+      "name": "浅沟邮袋",
+      "routeId": "r-shoal",
+      "fromNode": "PS",
+      "toNode": "GS",
+      "gateId": "G-shoal",
+      "obsTime": "ebb",
+      "overnightAllowed": true,
+      "urgent": false
+    }
+  ],
+  "mapLabels": [
+    { "text": "河运邮戳的航程推演 · 邮线逆潮（可编辑副本）", "x": 70, "y": 60, "role": "title" }
+  ],
+  "scenarios": {
+    "countertideTradeoff": {
+      "urgentBags": ["bag-west-urgent", "bag-north-urgent"],
+      "overnightBag": "bag-east",
+      "shoalBag": "bag-shoal",
+      "expectFastRescue": true
+    }
+  }
+}

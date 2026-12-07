@@ -265,3 +265,45 @@ kbd { font-family: var(--mono); font-size: 10.5px; background: #eef2f7; border: 
   .guide-toast { max-width: 70%; }
   .float-density { width: 170px; }
 }
+
+/* ---------- 河运邮戳的航程推演 ---------- */
+.voyage-panels { display: contents; }
+.v-summary { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+.v-chip {
+  font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px;
+  background: #f1f5f9; color: var(--ink-2); border: 1px solid var(--line);
+}
+.v-chip.ok { background: #dcfce7; color: #166534; border-color: #a7f3d0; }
+.v-chip.bad { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.v-chip.warn { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+
+.v-receipt-list { display: flex; flex-direction: column; gap: 8px; }
+.v-receipt {
+  border: 1px solid var(--line); border-left-width: 4px; border-radius: 9px;
+  padding: 8px 10px; background: #fbfcfe; cursor: pointer;
+}
+.v-receipt:hover { border-color: #b6c6da; background: #f4f8ff; }
+.v-receipt.v-delivered { border-left-color: var(--green); }
+.v-receipt.v-late { border-left-color: var(--red); background: #fefdfd; }
+.v-receipt.v-grounded { border-left-color: var(--amber); background: #fffdf8; }
+.v-receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.v-receipt-head b { font-size: 12.5px; }
+.v-status { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.v-status.v-delivered { background: #dcfce7; color: #166534; }
+.v-status.v-late { background: #fee2e2; color: #991b1b; }
+.v-status.v-grounded { background: #ffedd5; color: #9a3412; }
+.v-status.v-idle { background: #f1f5f9; color: var(--muted); }
+.v-receipt .kv { grid-template-columns: 78px 1fr; font-size: 11.8px; }
+.v-reason { margin: 5px 0 0; font-size: 11.5px; color: var(--ink-2); background: #f8fafc; border-radius: 7px; padding: 5px 8px; }
+
+.v-compare { display: flex; flex-direction: column; gap: 5px; }
+.v-compare-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 11.8px; background: #fbfcfe;
+}
+.v-compare-row.active { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); background: #f5f8ff; }
+.v-compare-name { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-compare-row .hot { color: var(--red); font-weight: 800; }
+
+#voyageScenarioSeg .seg-btn small { font-size: 10px; margin-top: 1px; }
+#mapCanvas.v-node-drag { cursor: grabbing; }

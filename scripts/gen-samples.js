@@ -36,3 +36,21 @@ if (fs.existsSync(goldenPath)) {
 } else {
   console.log('[gen] expected-positions.json 尚不存在，跳过 golden 打包（先运行 python3 -I reference/arrow_reference.py --write fixtures/expected-positions.json）');
 }
+
+// 河运邮戳的航程推演：情景夹具 + Python 航程 golden
+const voyageSamples = {};
+for (const name of fs.readdirSync(FIX).filter((n) => n.startsWith('voyage-') && n.endsWith('.json')).sort()) {
+  const doc = JSON.parse(fs.readFileSync(path.join(FIX, name), 'utf8'));
+  if (String(doc.schema || '').startsWith('river-postmark-voyage')) {
+    voyageSamples[doc.id] = doc;
+  }
+}
+writeUmdGlobal(path.join(SRC, 'voyage-samples.generated.js'), 'VOYAGE_SAMPLES', voyageSamples);
+
+const voyageGoldenPath = path.join(FIX, 'voyage-golden.json');
+if (fs.existsSync(voyageGoldenPath)) {
+  const voyageGolden = JSON.parse(fs.readFileSync(voyageGoldenPath, 'utf8'));
+  writeUmdGlobal(path.join(SRC, 'voyage-golden.generated.js'), 'VOYAGE_GOLDEN', voyageGolden);
+} else {
+  console.log('[gen] voyage-golden.json 尚不存在，跳过航程 golden 打包（先运行 python3 -I reference/voyage_reference.py --write fixtures/voyage-golden.json）');
+}

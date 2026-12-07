@@ -7,11 +7,17 @@
     "gen": "node scripts/gen-samples.js",
     "reference:write": "python3 -I reference/arrow_reference.py --write fixtures/expected-positions.json",
     "reference:check": "python3 -I reference/arrow_reference.py --check fixtures/expected-positions.json",
+    "voyage:write": "python3 -I reference/voyage_reference.py --write fixtures/voyage-golden.json",
+    "voyage:check": "python3 -I reference/voyage_reference.py --check fixtures/voyage-golden.json",
+    "voyage:dom": "node scripts/voyage-dom-check.js",
     "test": "node --test tests/*.test.js",
     "verify": "bash scripts/verify.sh",
     "serve": "python3 -m http.server 8123"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }

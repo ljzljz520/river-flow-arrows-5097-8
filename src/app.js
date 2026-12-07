@@ -142,12 +142,18 @@
   // ------------------------------------------------------------- pointer interaction
   const drag = { active: false, moved: false, x: 0, y: 0, px: 0, py: 0 };
 
+  // 航程选项卡激活时，画布交互交给 voyage-app.js，箭列监听整体让路
+  function voyageActive() {
+    return !!(window.VoyageApp && window.VoyageApp.available && window.VoyageApp.isActive());
+  }
+
   function eventPos(e) {
     const rect = canvas.getBoundingClientRect();
     return [e.clientX - rect.left, e.clientY - rect.top];
   }
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (voyageActive()) return;
     const [x, y] = eventPos(e);
     drag.active = true; drag.moved = false;
     drag.x = x; drag.y = y; drag.px = x; drag.py = y;
@@ -155,6 +161,7 @@
   });
 
   canvas.addEventListener('pointermove', (e) => {
+    if (voyageActive()) return;
     const [x, y] = eventPos(e);
     const [wx, wy] = AC.screenToWorld(state.view, x, y);
     $('#hudCursor').textContent = `图面坐标 ${fmt(wx, 0)}, ${fmt(wy, 0)}`;
@@ -183,6 +190,7 @@
   });
 
   function endPointer(e) {
+    if (voyageActive()) { drag.active = false; return; }
     const wasDrag = drag.moved;
     drag.active = false;
     canvas.classList.remove('dragging');
@@ -204,6 +212,7 @@
   });
 
   canvas.addEventListener('wheel', (e) => {
+    if (voyageActive()) return;
     e.preventDefault();
     const [x, y] = eventPos(e);
     const [wx, wy] = AC.screenToWorld(state.view, x, y);

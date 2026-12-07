@@ -1,0 +1,1068 @@
+{
+  "generator": "reference/voyage_reference.py (independent Python oracle)",
+  "schema": "voyage-golden/1",
+  "scenarios": [
+    {
+      "scenarioId": "countertide",
+      "providersEquivalent": true,
+      "providerDiffs": [
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-east",
+          "obsTime": "ebb",
+          "a": 2.6,
+          "b": 2.6,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-east",
+          "obsTime": "flood",
+          "a": -1.4,
+          "b": -1.4,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-west",
+          "obsTime": "ebb",
+          "a": -1.8,
+          "b": -1.8,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-west",
+          "obsTime": "flood",
+          "a": 2.2,
+          "b": 2.2,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-north",
+          "obsTime": "ebb",
+          "a": -1.5,
+          "b": -1.5,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-north",
+          "obsTime": "flood",
+          "a": 2.0,
+          "b": 2.0,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-shoal",
+          "obsTime": "ebb",
+          "a": -2.3,
+          "b": -2.3,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-shoal",
+          "obsTime": "flood",
+          "a": 1.0,
+          "b": 1.0,
+          "absDiff": 0.0
+        }
+      ],
+      "runs": [
+        {
+          "scenarioId": "countertide",
+          "strategyId": "downstream-first",
+          "strategyName": "顺流优先（常规船配顺流袋）",
+          "providerId": "tide-table",
+          "assignments": [
+            {
+              "bagId": "bag-east",
+              "boatId": "B-std-0",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "boatId": "B-std-2",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-shoal",
+              "boatId": "B-std-3",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-east",
+              "bagName": "东汊顺流袋（不过夜）",
+              "routeId": "r-east",
+              "boatId": "B-std-0",
+              "boatName": "常规船⓪（主力邮艇）",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 9.812873,
+              "boatSpeed": 3.4,
+              "current": 2.6,
+              "effectiveSpeed": 6.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.7,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.635479,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 1.635479 ≤ 截止 1.7。"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "bagName": "西汊逆潮急件",
+              "routeId": "r-west",
+              "boatId": "B-std-2",
+              "boatName": "常规船②",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 5.493715,
+              "boatSpeed": 2.8,
+              "current": -1.8,
+              "effectiveSpeed": 1.0,
+              "groundedBelow": 0.8,
+              "deadline": 4.2,
+              "cutoffTide": "ebb",
+              "arrivalHours": 5.493715,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 5.493715 晚于截止时刻 4.2。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "bagName": "北汊逆潮急件",
+              "routeId": "r-north",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 4.831557,
+              "boatSpeed": 3.0,
+              "current": -1.5,
+              "effectiveSpeed": 1.5,
+              "groundedBelow": 0.8,
+              "deadline": 3.4,
+              "cutoffTide": "ebb",
+              "arrivalHours": 3.221038,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 3.221038 ≤ 截止 3.4。"
+            },
+            {
+              "bagId": "bag-shoal",
+              "bagName": "浅沟邮袋",
+              "routeId": "r-shoal",
+              "boatId": "B-std-3",
+              "boatName": "常规船③",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": true,
+              "length": 3.236796,
+              "boatSpeed": 2.6,
+              "current": -2.3,
+              "effectiveSpeed": 0.3,
+              "groundedBelow": 0.8,
+              "deadline": 9.0,
+              "cutoffTide": "ebb",
+              "arrivalHours": null,
+              "withinTideWindow": null,
+              "grounded": true,
+              "late": false,
+              "delivered": false,
+              "reason": "搁浅：有效航速 0.3 低于浅沟阈值 0.8，船无法通过该河汊。"
+            }
+          ],
+          "summary": {
+            "bagCount": 4,
+            "deliveredCount": 2,
+            "lateCount": 1,
+            "groundedCount": 1,
+            "lateBagIds": [
+              "bag-west-urgent"
+            ],
+            "groundedBagIds": [
+              "bag-shoal"
+            ],
+            "deliveredBagIds": [
+              "bag-east",
+              "bag-north-urgent"
+            ],
+            "urgentLateBagIds": [
+              "bag-west-urgent"
+            ],
+            "onTimeRate": 0.5
+          }
+        },
+        {
+          "scenarioId": "countertide",
+          "strategyId": "fast-rescue",
+          "strategyName": "快船救逆（快船优先逆潮路）",
+          "providerId": "tide-table",
+          "assignments": [
+            {
+              "bagId": "bag-west-urgent",
+              "boatId": "B-fast-1",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "boatId": "B-fast-2",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-shoal",
+              "boatId": "B-std-0",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-east",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-east",
+              "bagName": "东汊顺流袋（不过夜）",
+              "routeId": "r-east",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 9.812873,
+              "boatSpeed": 3.0,
+              "current": 2.6,
+              "effectiveSpeed": 5.6,
+              "groundedBelow": 0.8,
+              "deadline": 1.7,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.752299,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.752299 晚于截止时刻 1.7。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "bagName": "西汊逆潮急件",
+              "routeId": "r-west",
+              "boatId": "B-fast-1",
+              "boatName": "快船①",
+              "boatClass": "fast",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 5.493715,
+              "boatSpeed": 4.5,
+              "current": -1.8,
+              "effectiveSpeed": 2.7,
+              "groundedBelow": 0.8,
+              "deadline": 4.2,
+              "cutoffTide": "ebb",
+              "arrivalHours": 2.034709,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 2.034709 ≤ 截止 4.2。"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "bagName": "北汊逆潮急件",
+              "routeId": "r-north",
+              "boatId": "B-fast-2",
+              "boatName": "快船②",
+              "boatClass": "fast",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 4.831557,
+              "boatSpeed": 4.2,
+              "current": -1.5,
+              "effectiveSpeed": 2.7,
+              "groundedBelow": 0.8,
+              "deadline": 3.4,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.789466,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 1.789466 ≤ 截止 3.4。"
+            },
+            {
+              "bagId": "bag-shoal",
+              "bagName": "浅沟邮袋",
+              "routeId": "r-shoal",
+              "boatId": "B-std-0",
+              "boatName": "常规船⓪（主力邮艇）",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": true,
+              "length": 3.236796,
+              "boatSpeed": 3.4,
+              "current": -2.3,
+              "effectiveSpeed": 1.1,
+              "groundedBelow": 0.8,
+              "deadline": 9.0,
+              "cutoffTide": "ebb",
+              "arrivalHours": 2.942542,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 2.942542 ≤ 截止 9.0。"
+            }
+          ],
+          "summary": {
+            "bagCount": 4,
+            "deliveredCount": 3,
+            "lateCount": 1,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-east"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [
+              "bag-west-urgent",
+              "bag-north-urgent",
+              "bag-shoal"
+            ],
+            "urgentLateBagIds": [],
+            "onTimeRate": 0.75
+          }
+        },
+        {
+          "scenarioId": "countertide",
+          "strategyId": "downstream-first",
+          "strategyName": "顺流优先（常规船配顺流袋）",
+          "providerId": "flow-derive",
+          "assignments": [
+            {
+              "bagId": "bag-east",
+              "boatId": "B-std-0",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "boatId": "B-std-2",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-shoal",
+              "boatId": "B-std-3",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-east",
+              "bagName": "东汊顺流袋（不过夜）",
+              "routeId": "r-east",
+              "boatId": "B-std-0",
+              "boatName": "常规船⓪（主力邮艇）",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 9.812873,
+              "boatSpeed": 3.4,
+              "current": 2.6,
+              "effectiveSpeed": 6.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.7,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.635479,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 1.635479 ≤ 截止 1.7。"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "bagName": "西汊逆潮急件",
+              "routeId": "r-west",
+              "boatId": "B-std-2",
+              "boatName": "常规船②",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 5.493715,
+              "boatSpeed": 2.8,
+              "current": -1.8,
+              "effectiveSpeed": 1.0,
+              "groundedBelow": 0.8,
+              "deadline": 4.2,
+              "cutoffTide": "ebb",
+              "arrivalHours": 5.493715,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 5.493715 晚于截止时刻 4.2。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "bagName": "北汊逆潮急件",
+              "routeId": "r-north",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 4.831557,
+              "boatSpeed": 3.0,
+              "current": -1.5,
+              "effectiveSpeed": 1.5,
+              "groundedBelow": 0.8,
+              "deadline": 3.4,
+              "cutoffTide": "ebb",
+              "arrivalHours": 3.221038,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 3.221038 ≤ 截止 3.4。"
+            },
+            {
+              "bagId": "bag-shoal",
+              "bagName": "浅沟邮袋",
+              "routeId": "r-shoal",
+              "boatId": "B-std-3",
+              "boatName": "常规船③",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": true,
+              "length": 3.236796,
+              "boatSpeed": 2.6,
+              "current": -2.3,
+              "effectiveSpeed": 0.3,
+              "groundedBelow": 0.8,
+              "deadline": 9.0,
+              "cutoffTide": "ebb",
+              "arrivalHours": null,
+              "withinTideWindow": null,
+              "grounded": true,
+              "late": false,
+              "delivered": false,
+              "reason": "搁浅：有效航速 0.3 低于浅沟阈值 0.8，船无法通过该河汊。"
+            }
+          ],
+          "summary": {
+            "bagCount": 4,
+            "deliveredCount": 2,
+            "lateCount": 1,
+            "groundedCount": 1,
+            "lateBagIds": [
+              "bag-west-urgent"
+            ],
+            "groundedBagIds": [
+              "bag-shoal"
+            ],
+            "deliveredBagIds": [
+              "bag-east",
+              "bag-north-urgent"
+            ],
+            "urgentLateBagIds": [
+              "bag-west-urgent"
+            ],
+            "onTimeRate": 0.5
+          }
+        },
+        {
+          "scenarioId": "countertide",
+          "strategyId": "fast-rescue",
+          "strategyName": "快船救逆（快船优先逆潮路）",
+          "providerId": "flow-derive",
+          "assignments": [
+            {
+              "bagId": "bag-west-urgent",
+              "boatId": "B-fast-1",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "boatId": "B-fast-2",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-shoal",
+              "boatId": "B-std-0",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-east",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-east",
+              "bagName": "东汊顺流袋（不过夜）",
+              "routeId": "r-east",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 9.812873,
+              "boatSpeed": 3.0,
+              "current": 2.6,
+              "effectiveSpeed": 5.6,
+              "groundedBelow": 0.8,
+              "deadline": 1.7,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.752299,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.752299 晚于截止时刻 1.7。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-west-urgent",
+              "bagName": "西汊逆潮急件",
+              "routeId": "r-west",
+              "boatId": "B-fast-1",
+              "boatName": "快船①",
+              "boatClass": "fast",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 5.493715,
+              "boatSpeed": 4.5,
+              "current": -1.8,
+              "effectiveSpeed": 2.7,
+              "groundedBelow": 0.8,
+              "deadline": 4.2,
+              "cutoffTide": "ebb",
+              "arrivalHours": 2.034709,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 2.034709 ≤ 截止 4.2。"
+            },
+            {
+              "bagId": "bag-north-urgent",
+              "bagName": "北汊逆潮急件",
+              "routeId": "r-north",
+              "boatId": "B-fast-2",
+              "boatName": "快船②",
+              "boatClass": "fast",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 4.831557,
+              "boatSpeed": 4.2,
+              "current": -1.5,
+              "effectiveSpeed": 2.7,
+              "groundedBelow": 0.8,
+              "deadline": 3.4,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.789466,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 1.789466 ≤ 截止 3.4。"
+            },
+            {
+              "bagId": "bag-shoal",
+              "bagName": "浅沟邮袋",
+              "routeId": "r-shoal",
+              "boatId": "B-std-0",
+              "boatName": "常规船⓪（主力邮艇）",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": true,
+              "length": 3.236796,
+              "boatSpeed": 3.4,
+              "current": -2.3,
+              "effectiveSpeed": 1.1,
+              "groundedBelow": 0.8,
+              "deadline": 9.0,
+              "cutoffTide": "ebb",
+              "arrivalHours": 2.942542,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 2.942542 ≤ 截止 9.0。"
+            }
+          ],
+          "summary": {
+            "bagCount": 4,
+            "deliveredCount": 3,
+            "lateCount": 1,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-east"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [
+              "bag-west-urgent",
+              "bag-north-urgent",
+              "bag-shoal"
+            ],
+            "urgentLateBagIds": [],
+            "onTimeRate": 0.75
+          }
+        }
+      ],
+      "name": "邮线逆潮"
+    },
+    {
+      "scenarioId": "shortline",
+      "providersEquivalent": true,
+      "providerDiffs": [
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-main2",
+          "obsTime": "ebb",
+          "a": 2.0,
+          "b": 2.0,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-main2",
+          "obsTime": "flood",
+          "a": -1.2,
+          "b": -1.2,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-spur",
+          "obsTime": "ebb",
+          "a": 1.4,
+          "b": 1.4,
+          "absDiff": 0.0
+        },
+        {
+          "providerA": "tide-table",
+          "providerB": "flow-derive",
+          "routeId": "r-spur",
+          "obsTime": "flood",
+          "a": -1.0,
+          "b": -1.0,
+          "absDiff": 0.0
+        }
+      ],
+      "runs": [
+        {
+          "scenarioId": "shortline",
+          "strategyId": "downstream-first",
+          "strategyName": "顺流优先（常规船配顺流袋）",
+          "providerId": "tide-table",
+          "assignments": [
+            {
+              "bagId": "bag-main2",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-spur",
+              "boatId": "B-std-2",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-main2",
+              "bagName": "主路顺流袋",
+              "routeId": "r-main2",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 7.162292,
+              "boatSpeed": 3.0,
+              "current": 2.0,
+              "effectiveSpeed": 5.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.35,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.432458,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.432458 晚于截止时刻 1.35。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-spur",
+              "bagName": "短汊早班袋（截邮最紧）",
+              "routeId": "r-spur",
+              "boatId": "B-std-2",
+              "boatName": "常规船②",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 2.651208,
+              "boatSpeed": 2.8,
+              "current": 1.4,
+              "effectiveSpeed": 4.2,
+              "groundedBelow": 0.8,
+              "deadline": 0.55,
+              "cutoffTide": "ebb",
+              "arrivalHours": 0.63124,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 0.63124 晚于截止时刻 0.55。该邮袋不容过夜，无法顺延下一潮次。"
+            }
+          ],
+          "summary": {
+            "bagCount": 2,
+            "deliveredCount": 0,
+            "lateCount": 2,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-main2",
+              "bag-spur"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [],
+            "urgentLateBagIds": [
+              "bag-spur"
+            ],
+            "onTimeRate": 0.0
+          }
+        },
+        {
+          "scenarioId": "shortline",
+          "strategyId": "fast-rescue",
+          "strategyName": "快船救逆（快船优先逆潮路）",
+          "providerId": "tide-table",
+          "assignments": [
+            {
+              "bagId": "bag-spur",
+              "boatId": "B-fast-1",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-main2",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-main2",
+              "bagName": "主路顺流袋",
+              "routeId": "r-main2",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 7.162292,
+              "boatSpeed": 3.0,
+              "current": 2.0,
+              "effectiveSpeed": 5.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.35,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.432458,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.432458 晚于截止时刻 1.35。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-spur",
+              "bagName": "短汊早班袋（截邮最紧）",
+              "routeId": "r-spur",
+              "boatId": "B-fast-1",
+              "boatName": "快船①",
+              "boatClass": "fast",
+              "providerId": "tide-table",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 2.651208,
+              "boatSpeed": 4.5,
+              "current": 1.4,
+              "effectiveSpeed": 5.9,
+              "groundedBelow": 0.8,
+              "deadline": 0.55,
+              "cutoffTide": "ebb",
+              "arrivalHours": 0.449357,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 0.449357 ≤ 截止 0.55。"
+            }
+          ],
+          "summary": {
+            "bagCount": 2,
+            "deliveredCount": 1,
+            "lateCount": 1,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-main2"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [
+              "bag-spur"
+            ],
+            "urgentLateBagIds": [],
+            "onTimeRate": 0.5
+          }
+        },
+        {
+          "scenarioId": "shortline",
+          "strategyId": "downstream-first",
+          "strategyName": "顺流优先（常规船配顺流袋）",
+          "providerId": "flow-derive",
+          "assignments": [
+            {
+              "bagId": "bag-main2",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            },
+            {
+              "bagId": "bag-spur",
+              "boatId": "B-std-2",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-main2",
+              "bagName": "主路顺流袋",
+              "routeId": "r-main2",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 7.162292,
+              "boatSpeed": 3.0,
+              "current": 2.0,
+              "effectiveSpeed": 5.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.35,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.432458,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.432458 晚于截止时刻 1.35。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-spur",
+              "bagName": "短汊早班袋（截邮最紧）",
+              "routeId": "r-spur",
+              "boatId": "B-std-2",
+              "boatName": "常规船②",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 2.651208,
+              "boatSpeed": 2.8,
+              "current": 1.4,
+              "effectiveSpeed": 4.2,
+              "groundedBelow": 0.8,
+              "deadline": 0.55,
+              "cutoffTide": "ebb",
+              "arrivalHours": 0.63124,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 0.63124 晚于截止时刻 0.55。该邮袋不容过夜，无法顺延下一潮次。"
+            }
+          ],
+          "summary": {
+            "bagCount": 2,
+            "deliveredCount": 0,
+            "lateCount": 2,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-main2",
+              "bag-spur"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [],
+            "urgentLateBagIds": [
+              "bag-spur"
+            ],
+            "onTimeRate": 0.0
+          }
+        },
+        {
+          "scenarioId": "shortline",
+          "strategyId": "fast-rescue",
+          "strategyName": "快船救逆（快船优先逆潮路）",
+          "providerId": "flow-derive",
+          "assignments": [
+            {
+              "bagId": "bag-spur",
+              "boatId": "B-fast-1",
+              "boatClass": "fast"
+            },
+            {
+              "bagId": "bag-main2",
+              "boatId": "B-std-1",
+              "boatClass": "standard"
+            }
+          ],
+          "receipts": [
+            {
+              "bagId": "bag-main2",
+              "bagName": "主路顺流袋",
+              "routeId": "r-main2",
+              "boatId": "B-std-1",
+              "boatName": "常规船①",
+              "boatClass": "standard",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": false,
+              "overnightAllowed": false,
+              "length": 7.162292,
+              "boatSpeed": 3.0,
+              "current": 2.0,
+              "effectiveSpeed": 5.0,
+              "groundedBelow": 0.8,
+              "deadline": 1.35,
+              "cutoffTide": "ebb",
+              "arrivalHours": 1.432458,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": true,
+              "delivered": false,
+              "reason": "迟件：到点时刻 1.432458 晚于截止时刻 1.35。该邮袋不容过夜，无法顺延下一潮次。"
+            },
+            {
+              "bagId": "bag-spur",
+              "bagName": "短汊早班袋（截邮最紧）",
+              "routeId": "r-spur",
+              "boatId": "B-fast-1",
+              "boatName": "快船①",
+              "boatClass": "fast",
+              "providerId": "flow-derive",
+              "obsTime": "ebb",
+              "urgent": true,
+              "overnightAllowed": false,
+              "length": 2.651208,
+              "boatSpeed": 4.5,
+              "current": 1.4,
+              "effectiveSpeed": 5.9,
+              "groundedBelow": 0.8,
+              "deadline": 0.55,
+              "cutoffTide": "ebb",
+              "arrivalHours": 0.449357,
+              "withinTideWindow": true,
+              "grounded": false,
+              "late": false,
+              "delivered": true,
+              "reason": "按时交邮：到点 0.449357 ≤ 截止 0.55。"
+            }
+          ],
+          "summary": {
+            "bagCount": 2,
+            "deliveredCount": 1,
+            "lateCount": 1,
+            "groundedCount": 0,
+            "lateBagIds": [
+              "bag-main2"
+            ],
+            "groundedBagIds": [],
+            "deliveredBagIds": [
+              "bag-spur"
+            ],
+            "urgentLateBagIds": [],
+            "onTimeRate": 0.5
+          }
+        }
+      ],
+      "name": "短线误过截邮"
+    }
+  ]
+}
