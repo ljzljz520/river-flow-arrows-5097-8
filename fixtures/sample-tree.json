@@ -1,0 +1,137 @@
+{
+  "schema": "arrow-flow-sample/1",
+  "id": "tree",
+  "name": "树状河流与短支沟",
+  "stage": 2,
+  "description": "长主干串联北支、南支与两条短支沟；图心 Z 同锚点放置涨潮可逆短汊与仅含上游示意箭头的索引线。",
+  "world": { "width": 1000, "height": 680 },
+  "placement": { "spacing": 44, "crowdRadius": 26, "nodeRadius": 18 },
+  "observationTimes": [
+    { "id": "ebb", "name": "退潮", "description": "短汊由图心 Z 流向潮汊口 TM，沿箭列可追踪到的入河口为 TM。" },
+    { "id": "flood", "name": "涨潮", "description": "潮水上溯，短汊方向反转为 TM→Z，沿箭列经图心汇入主干，可追踪到主干入河口 M。" }
+  ],
+  "nodes": [
+    { "id": "M0", "x": 70, "y": 96, "label": "主干源头", "role": "head" },
+    { "id": "M1", "x": 235, "y": 150, "label": "", "role": "vertex" },
+    { "id": "C1", "x": 400, "y": 232, "label": "北支交汇 C1", "role": "junction", "junction": true },
+    { "id": "Z", "x": 500, "y": 350, "label": "图心 Z（潮汊与索引线共同锚点）", "role": "junction", "junction": true, "center": true },
+    { "id": "C2", "x": 648, "y": 408, "label": "南支交汇 C2", "role": "junction", "junction": true },
+    { "id": "C3", "x": 722, "y": 330, "label": "短沟①交汇 C3", "role": "junction", "junction": true, "labelAt": { "dx": -10, "dy": -11, "align": "right" } },
+    { "id": "M3", "x": 824, "y": 438, "label": "短沟②交汇 M3", "role": "junction", "junction": true, "labelAt": { "dx": -10, "dy": 17, "align": "right" } },
+    { "id": "M", "x": 948, "y": 548, "label": "主干入河口 M", "role": "mouth", "mouth": true },
+    { "id": "N0", "x": 300, "y": 40, "label": "北支源头", "role": "head" },
+    { "id": "N1", "x": 352, "y": 118, "label": "", "role": "vertex" },
+    { "id": "S0", "x": 150, "y": 560, "label": "南支源头", "role": "head" },
+    { "id": "S1", "x": 330, "y": 486, "label": "", "role": "vertex" },
+    { "id": "G1a", "x": 772, "y": 252, "label": "短支沟①沟头", "role": "head" },
+    { "id": "G2a", "x": 884, "y": 372, "label": "短支沟②沟头", "role": "head" },
+    { "id": "T1", "x": 556, "y": 300, "label": "", "role": "vertex" },
+    { "id": "TM", "x": 612, "y": 318, "label": "潮汊口 TM（小入河口）", "role": "mouth", "mouth": true, "labelAt": { "dx": 0, "dy": 27, "align": "center" } }
+  ],
+  "mouths": [
+    { "nodeId": "M", "name": "主干入河口 M（东海）", "kind": "main-mouth" },
+    { "nodeId": "TM", "name": "潮汊口 TM（短汊小入河口）", "kind": "tidal-mouth" }
+  ],
+  "routes": [
+    {
+      "id": "main",
+      "name": "主干河道（长主干）",
+      "kind": "main",
+      "color": "#2563eb",
+      "nodeIds": ["M0", "M1", "C1", "Z", "C2", "C3", "M3", "M"],
+      "points": [[70, 96], [235, 150], [400, 232], [500, 350], [648, 408], [722, 330], [824, 438], [948, 548]],
+      "flow": 1,
+      "startOffset": 14,
+      "labelPos": [150, 118],
+      "scenario": "long-main"
+    },
+    {
+      "id": "t-north",
+      "name": "北支沟（独立起绘点）",
+      "kind": "tributary",
+      "color": "#0284c7",
+      "nodeIds": ["N0", "N1", "C1"],
+      "points": [[300, 40], [352, 118], [400, 232]],
+      "flow": 1,
+      "startOffset": 10,
+      "labelPos": [252, 72],
+      "scenario": "independent-start"
+    },
+    {
+      "id": "t-south",
+      "name": "南支沟（独立起绘点）",
+      "kind": "tributary",
+      "color": "#0891b2",
+      "nodeIds": ["S0", "S1", "C2"],
+      "points": [[150, 560], [330, 486], [648, 408]],
+      "flow": 1,
+      "startOffset": 14,
+      "labelPos": [232, 522],
+      "scenario": "independent-start"
+    },
+    {
+      "id": "g-near",
+      "name": "短支沟①（短河段紧邻长主干）",
+      "kind": "gully",
+      "color": "#0d9488",
+      "nodeIds": ["G1a", "C3"],
+      "points": [[772, 252], [722, 330]],
+      "flow": 1,
+      "startOffset": 6,
+      "labelPos": [786, 232],
+      "scenario": "short-adjacent-long"
+    },
+    {
+      "id": "g-se",
+      "name": "短支沟②",
+      "kind": "gully",
+      "color": "#0d9488",
+      "nodeIds": ["G2a", "M3"],
+      "points": [[884, 372], [824, 438]],
+      "flow": 1,
+      "startOffset": 4,
+      "labelPos": [892, 356],
+      "scenario": "short-gully"
+    },
+    {
+      "id": "tidal",
+      "name": "图心涨潮可逆短汊",
+      "kind": "tidal",
+      "color": "#7c3aed",
+      "nodeIds": ["Z", "T1", "TM"],
+      "points": [[500, 350], [556, 300], [612, 318]],
+      "flow": 1,
+      "startOffset": 18,
+      "tidal": true,
+      "tidalDirectionByObs": { "ebb": 1, "flood": -1 },
+      "labelPos": [548, 282],
+      "scenario": "tide-reversible-center"
+    }
+  ],
+  "indexLines": [
+    {
+      "id": "idx-up",
+      "name": "上游示意索引线",
+      "anchorNode": "Z",
+      "points": [[500, 350], [470, 318], [438, 286]],
+      "arrowFraction": 0.9,
+      "arrowCount": 1,
+      "arrowMeaning": "upstream-schematic",
+      "label": "上游示意索引线（仅 1 个示意箭头）",
+      "labelPos": [330, 250],
+      "note": "与涨潮短汊同锚于图心 Z；只有 1 个上游示意箭头，不参与弧长均布箭列。"
+    }
+  ],
+  "mapLabels": [
+    { "text": "树状河流与短支沟（可编辑副本）", "x": 70, "y": 44, "role": "title" }
+  ],
+  "legend": {
+    "directionSymbolCount": 1,
+    "symbolMeaning": "唯一方向符号：箭头朝向与有向边一致；观测时刻切换后以实际追踪到的入河口判别"
+  },
+  "scenarios": {
+    "centerPair": { "anchorNode": "Z", "tidalRoute": "tidal", "indexLine": "idx-up" },
+    "shortAdjacentLong": { "shortRoute": "g-near", "longRoute": "main", "adjacentNode": "C3" },
+    "confluencePreserve": ["C1", "C2", "C3", "M3", "Z"]
+  }
+}

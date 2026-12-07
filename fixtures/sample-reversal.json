@@ -1,0 +1,63 @@
+{
+  "schema": "arrow-flow-sample/1",
+  "id": "reversal",
+  "name": "几何点序反转与流向属性保留",
+  "stage": 3,
+  "description": "同一条河：原始点序、反转点序但保留 flow=+1、反转点序且同时反转 flow。标箭必须说明采用哪一方作为有向边基准。",
+  "world": { "width": 900, "height": 500 },
+  "placement": { "spacing": 60, "crowdRadius": 26, "nodeRadius": 16 },
+  "nodes": [
+    { "id": "A", "x": 100, "y": 250, "label": "旧起点 A", "role": "head" },
+    { "id": "B", "x": 300, "y": 250, "label": "B", "role": "vertex" },
+    { "id": "C", "x": 500, "y": 250, "label": "C", "role": "vertex" },
+    { "id": "D", "x": 700, "y": 250, "label": "入河口 D", "role": "mouth", "mouth": true }
+  ],
+  "mouths": [
+    { "nodeId": "D", "name": "R 河入河口 D", "kind": "main-mouth" }
+  ],
+  "routes": [
+    {
+      "id": "R-orig",
+      "name": "R 原始：点序 A→D，flow=+1",
+      "kind": "main",
+      "color": "#2563eb",
+      "nodeIds": ["A", "B", "C", "D"],
+      "points": [[100, 250], [300, 250], [500, 250], [700, 250]],
+      "flow": 1,
+      "startOffset": 40,
+      "labelPos": [120, 210],
+      "basisNote": "采用存储点序 A→D 与 flow=+1"
+    },
+    {
+      "id": "R-rev-keep",
+      "name": "R 反转几何点序 D→A，保留 flow=+1",
+      "kind": "main",
+      "color": "#dc2626",
+      "nodeIds": ["D", "C", "B", "A"],
+      "points": [[700, 250], [500, 250], [300, 250], [100, 250]],
+      "flow": 1,
+      "startOffset": 40,
+      "labelPos": [300, 300],
+      "provenance": { "derivedFrom": "R-orig", "action": "reverse-points-keep-flow" },
+      "basisNote": "点序已反转为 D→A，flow 字段仍为 +1；有向边采用反转后的新点序，箭头实际 D→A，追踪不到入河口 D"
+    },
+    {
+      "id": "R-rev-flip",
+      "name": "R 反转点序 D→A 且 flow=-1（物理流向不变）",
+      "kind": "main",
+      "color": "#16a34a",
+      "nodeIds": ["D", "C", "B", "A"],
+      "points": [[700, 250], [500, 250], [300, 250], [100, 250]],
+      "flow": -1,
+      "startOffset": 40,
+      "labelPos": [120, 300],
+      "provenance": { "derivedFrom": "R-orig", "action": "reverse-points-flip-flow" },
+      "basisNote": "点序反转但 flow=-1 表示相对存储点序反向；有向边仍为 A→D，与 R-orig 的符号位置和朝向完全一致"
+    }
+  ],
+  "indexLines": [],
+  "mapLabels": [
+    { "text": "反转点序 vs 保留流向属性：标箭采用哪一方", "x": 100, "y": 120, "role": "title" }
+  ],
+  "legend": { "directionSymbolCount": 1, "symbolMeaning": "方向符号朝向 = 有向边（几何点序 × flow 属性）" }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "arrow-flow-sample/1",
+  "id": "simple",
+  "name": "简单样例：单条两段复合折线",
+  "stage": 1,
+  "description": "先用一条带一个折点的复合折线跑通弧长均布箭列，再切换树状河流与短支沟。",
+  "world": { "width": 1000, "height": 640 },
+  "placement": { "spacing": 56, "crowdRadius": 26, "nodeRadius": 16 },
+  "nodes": [
+    { "id": "S0", "x": 120, "y": 180, "label": "简单样例源头", "role": "head" },
+    { "id": "S1", "x": 420, "y": 300, "label": "折点", "role": "vertex" },
+    { "id": "S2", "x": 760, "y": 220, "label": "简单样例入河口", "role": "mouth" }
+  ],
+  "mouths": [
+    { "nodeId": "S2", "name": "简单样例入河口", "kind": "main-mouth" }
+  ],
+  "routes": [
+    {
+      "id": "simple-main",
+      "name": "简单复合河道",
+      "kind": "main",
+      "color": "#2563eb",
+      "nodeIds": ["S0", "S1", "S2"],
+      "points": [[120, 180], [420, 300], [760, 220]],
+      "flow": 1,
+      "startOffset": 26,
+      "labelPos": [300, 215]
+    }
+  ],
+  "indexLines": [],
+  "mapLabels": [
+    { "text": "① 简单样例：验证箭列管线", "x": 120, "y": 120, "role": "title" }
+  ],
+  "legend": { "directionSymbolCount": 1, "symbolMeaning": "方向符号朝向 = 有向边方向" }
+}

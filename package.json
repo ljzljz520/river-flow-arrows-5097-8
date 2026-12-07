@@ -1,0 +1,17 @@
+{
+  "name": "arrow-flow-trains",
+  "version": "1.0.0",
+  "private": true,
+  "description": "流向箭列项目：树状河流与短支沟的弧长均布方向符号；独立图形入口 + Python 独立参照 + Node 断言",
+  "scripts": {
+    "gen": "node scripts/gen-samples.js",
+    "reference:write": "python3 -I reference/arrow_reference.py --write fixtures/expected-positions.json",
+    "reference:check": "python3 -I reference/arrow_reference.py --check fixtures/expected-positions.json",
+    "test": "node --test tests/*.test.js",
+    "verify": "bash scripts/verify.sh",
+    "serve": "python3 -m http.server 8123"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
